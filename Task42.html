@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>50 Real-Time JavaScript Tasks</title>
+
+<style>
+body{font-family:Arial;padding:20px}
+input,textarea{margin:6px;padding:6px}
+.error{border:2px solid red}
+.valid{border:2px solid green}
+.sec{height:200px;border:1px solid;margin:10px}
+.active{background:yellow}
+.tooltip{display:none;position:absolute;background:#333;color:#fff;padding:4px;color:white}
+</style>
+</head>
+
+<body>
+
+<h2>Real-Time JS Tasks (Auto)</h2>
+
+<input id="txt" placeholder="Type here">
+<p id="count"></p>
+<p id="preview"></p>
+
+<textarea id="area" maxlength="50"></textarea>
+<p id="remain"></p>
+
+<input id="pwd" type="password" placeholder="Password">
+<p id="strength"></p>
+
+<input id="num1" type="number">
+<input id="num2" type="number">
+<p id="sum"></p>
+
+<input type="range" id="range">
+<p id="rangeVal"></p>
+
+<p id="mouse"></p>
+<p id="scroll"></p>
+<p id="time"></p>
+
+<img id="imgPreview" width="100">
+<input type="file" id="img">
+
+<input id="search" placeholder="Search">
+<ul id="list">
+<li>Apple</li><li>Banana</li><li>Orange</li>
+</ul>
+
+<input type="checkbox" id="check">
+<p id="checkText"></p>
+
+<section class="sec">Section 1</section>
+<section class="sec">Section 2</section>
+<section class="sec">Section 3</section>
+
+<div id="tooltip" class="tooltip">Tooltip</div>
+
+<script>
+
+/* ========= TASK FUNCTIONS ========= */
+
+// 1
+function task1(){
+ txt.addEventListener("input",()=>count.innerText=txt.value.length);
+}
+
+// 2
+function task2(){
+ txt.addEventListener("input",()=>txt.style.border="2px solid blue");
+}
+
+// 3
+function task3(){
+ txt.addEventListener("input",()=>preview.innerText=txt.value);
+}
+
+// 4
+function task4(){
+ area.addEventListener("input",()=>remain.innerText=50-area.value.length);
+}
+
+// 5
+function task5(){
+ txt.addEventListener("blur",()=>txt.value==""&&txt.classList.add("error"));
+}
+
+// 6
+function task6(){
+ document.addEventListener("input",()=>pwd.value&&txt.value?txt.classList.add("valid"):null);
+}
+
+// 7
+function task7(){
+ document.addEventListener("mousemove",e=>mouse.innerText=`X:${e.clientX} Y:${e.clientY}`);
+}
+
+// 8
+function task8(){
+ window.addEventListener("scroll",()=>document.body.style.background=`hsl(${scrollY},50%,90%)`);
+}
+
+// 9
+function task9(){
+ pwd.addEventListener("input",()=>pwd.classList.toggle("error",pwd.value.length<6));
+}
+
+// 10
+function task10(){
+ pwd.addEventListener("input",()=>strength.innerText=pwd.value.length<4?"Weak":"Strong");
+}
+
+// 11
+function task11(){
+ let c=0; setInterval(()=>document.title=++c,1000);
+}
+
+// 12
+function task12(){
+ setInterval(()=>time.innerText=new Date().toLocaleTimeString(),1000);
+}
+
+// 13
+function task13(){
+ txt.addEventListener("input",()=>txt.style.color=txt.value.length>5?"red":"black");
+}
+
+// 14
+function task14(){
+ area.addEventListener("input",()=>remain.innerText=area.value.trim().split(/\s+/).length);
+}
+
+// 15
+function task15(){
+ document.addEventListener("keydown",e=>e.getModifierState("CapsLock")&&alert("Caps Lock ON"));
+}
+
+// 16
+function task16(){
+ txt.addEventListener("input",()=>txt.value=txt.value.toUpperCase());
+}
+
+// 17
+function task17(){
+ txt.addEventListener("focus",()=>preview.innerText="Typing...");
+ txt.addEventListener("blur",()=>preview.innerText="");
+}
+
+// 18
+function task18(){
+ range.addEventListener("input",()=>rangeVal.innerText=range.value);
+}
+
+// 19
+function task19(){
+ txt.addEventListener("mousedown",()=>txt.style.background="lightyellow");
+ txt.addEventListener("mouseup",()=>txt.style.background="white");
+}
+
+// 20
+function task20(){
+ txt.addEventListener("input",()=>preview.innerText="Loading...");
+}
+
+// 21
+function task21(){
+ txt.addEventListener("input",()=>txt.value.length>3&&(preview.innerText="Valid"));
+}
+
+// 22
+function task22(){
+ search.addEventListener("input",()=>{
+  document.querySelectorAll("#list li").forEach(li=>{
+   li.style.display=li.innerText.toLowerCase().includes(search.value.toLowerCase())?"block":"none";
+  });
+ });
+}
+
+// 23
+function task23(){
+ txt.addEventListener("input",()=>txt.value.length>10&&txt.classList.add("error"));
+}
+
+// 24
+function task24(){
+ txt.addEventListener("input",()=>document.title=txt.value);
+}
+
+// 25
+function task25(){
+ let t;
+ txt.addEventListener("input",()=>{
+  clearTimeout(t);
+  t=setTimeout(()=>preview.innerText="Stopped typing",1000);
+ });
+}
+
+// 26
+function task26(){
+ txt.addEventListener("input",()=>txt.classList.toggle("valid",txt.value.length>3));
+}
+
+// 27
+function task27(){
+ img.addEventListener("change",e=>imgPreview.src=URL.createObjectURL(e.target.files[0]));
+}
+
+// 28
+function task28(){
+ search.addEventListener("input",()=>preview.innerText="Searching...");
+}
+
+// 29
+function task29(){
+ txt.addEventListener("input",()=>localStorage.setItem("txt",txt.value));
+}
+
+// 30
+function task30(){
+ txt.value=localStorage.getItem("txt")||"";
+}
+
+// 31
+function task31(){
+ window.addEventListener("online",()=>alert("Online"));
+ window.addEventListener("offline",()=>alert("Offline"));
+}
+
+// 32
+function task32(){
+ check.addEventListener("change",()=>checkText.innerText=check.checked?"Checked":"Unchecked");
+}
+
+// 33
+function task33(){
+ txt.addEventListener("input",()=>txt.value&&pwd.value&&alert("All valid"));
+}
+
+// 34
+function task34(){
+ let start=Date.now();
+ setInterval(()=>console.log((Date.now()-start)/1000),1000);
+}
+
+// 35
+function task35(){
+ let last=Date.now();
+ txt.addEventListener("input",()=>{
+  let now=Date.now();
+  console.log("Speed:",(1000/(now-last)).toFixed(2));
+  last=now;
+ });
+}
+
+// 36
+function task36(){
+ window.addEventListener("resize",()=>document.body.style.fontSize=innerWidth<600?"14px":"18px");
+}
+
+// 37
+function task37(){
+ window.addEventListener("scroll",()=>scroll.innerText=
+  Math.round(scrollY/(document.body.scrollHeight-innerHeight)*100)+"%");
+}
+
+// 38
+function task38(){
+ window.addEventListener("scroll",()=>{
+  document.querySelectorAll(".sec").forEach(sec=>{
+   const r=sec.getBoundingClientRect();
+   sec.classList.toggle("active",r.top>=0&&r.top<200);
+  });
+ });
+}
+
+// 39
+function task39(){
+ pwd.addEventListener("input",()=>pwd.value.length>6&&(num1.disabled=true));
+}
+
+// 40
+function task40(){
+ txt.addEventListener("mouseenter",e=>{
+  tooltip.style.display="block";
+  tooltip.style.left=e.pageX+"px";
+  tooltip.style.top=e.pageY+"px";
+ });
+ txt.addEventListener("mouseleave",()=>tooltip.style.display="none");
+}
+
+// 41
+function task41(){
+ txt.addEventListener("input",()=>{count.innerText=txt.value.length;preview.innerText=txt.value});
+}
+
+// 42
+function task42(){
+ let t=10;
+ setInterval(()=>t>0&&console.log(--t),1000);
+}
+
+// 43
+function task43(){
+ txt.addEventListener("input",()=>preview.innerText="Suggestion...");
+}
+
+// 44
+function task44(){
+ txt.addEventListener("input",()=>txt.classList.toggle("error",txt.value==""));
+}
+
+// 45
+function task45(){
+ num1.addEventListener("input",()=>sum.innerText=+num1.value + +num2.value);
+ num2.addEventListener("input",()=>sum.innerText=+num1.value + +num2.value);
+}
+
+// 46
+function task46(){
+ txt.addEventListener("input",()=>txt.disabled=true,setTimeout(()=>txt.disabled=false,1000));
+}
+
+// 47
+function task47(){
+ document.addEventListener("mousemove",()=>console.log("Last activity:",new Date()));
+}
+
+// 48
+function task48(){
+ document.addEventListener("visibilitychange",()=>alert(document.hidden?"Hidden":"Visible"));
+}
+
+// 49
+function task49(){
+ window.onbeforeunload=()=>txt.value?"Unsaved data":null;
+}
+
+// 50
+function task50(){
+ txt.addEventListener("input",()=>{
+  document.body.style.background="lightblue";
+  document.title="Multiple UI Updated";
+ });
+}
+
+/* ========= INITIALIZE ALL TASKS ========= */
+for (let i = 1; i <= 50; i++) {
+  if (typeof window["task" + i] === "function") {
+    window["task" + i]();
+  }
+}
+</script>
+</body>
+</html>

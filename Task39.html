@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="description" content="JS Tasks">
+  <title>50 JS Tasks</title>
+</head>
+
+<body>
+
+<!-- Task 1 -->
+<h2 id="task1"></h2>
+
+<!-- Task 2 -->
+<h3>Heading A</h3>
+<h3>Heading B</h3>
+<button id="task2">Change Heading Color</button>
+
+<!-- Task 3 -->
+<input id="task3" placeholder="Press Enter">
+
+<!-- Task 4 -->
+<p id="task4"></p>
+
+<!-- Task 5 -->
+<p id="task5">Letter Spacing Text</p>
+<button id="btn5">Change Spacing</button>
+
+<!-- Task 6 -->
+<div id="task6" style="padding:10px;border:1px solid black">One Section</div>
+<button id="btn6">Change BG</button>
+
+<!-- Task 7 -->
+<p id="task7"></p>
+
+<!-- Task 8 -->
+<input id="task8">
+<p id="out8"></p>
+
+<!-- Task 9 -->
+<ul id="task9">
+  <li>Item 1</li>
+  <li>Item 2</li>
+</ul>
+<button id="btn9">Hide First Item</button>
+
+<!-- Task 10 -->
+<p id="task10"></p>
+
+<!-- Task 11 -->
+<p id="task11">Direction Text</p>
+<button id="btn11">Toggle Direction</button>
+
+<!-- Task 12 -->
+<input id="task12" placeholder="Blur me">
+
+<!-- Task 13 -->
+<p>Para 1</p>
+<p>Para 2</p>
+<button id="btn13">Even Para Color</button>
+
+<!-- Task 14 -->
+<p id="task14"></p>
+
+<!-- Task 15 -->
+<p id="task15">toggle case</p>
+<button id="btn15">Toggle Case</button>
+
+<!-- Task 16 -->
+<form id="task16">
+  <input required>
+  <button>Submit</button>
+</form>
+
+<!-- Task 17 -->
+<div id="task17" style="border:1px solid black">Border Div</div>
+<button id="btn17">Change Border</button>
+
+<!-- Task 18 -->
+<p id="task18"></p>
+
+<!-- Task 19 -->
+<input id="task19">
+<button id="btn19">Reset</button>
+
+<!-- Task 20 -->
+<p id="task20">Word Spacing</p>
+<button id="btn20">Change</button>
+
+<!-- Task 21 -->
+<button id="btn21">Random BG</button>
+
+<!-- Task 22 -->
+<input id="task22">
+<p id="out22"></p>
+
+<!-- Task 23 -->
+<button id="btn23">Hide Inputs</button>
+
+<!-- Task 24 -->
+<p id="task24"></p>
+
+<!-- Task 25 -->
+<header id="task25" style="background:#ccc;height:40px">Header</header>
+<button id="btn25">Change Height</button>
+
+<!-- Task 26 -->
+<input id="task26" placeholder="Numbers only">
+
+<!-- Task 27 -->
+<input id="task27">
+<button id="btn27">Copy</button>
+
+<!-- Task 28 -->
+<p id="task28"></p>
+
+<!-- Task 29 -->
+<button id="btn29">Toggle Div Borders</button>
+
+<!-- Task 30 -->
+<p id="task30"></p>
+
+<!-- Task 31 -->
+<ul id="task31">
+  <li>Zara</li>
+  <li>Anu</li>
+</ul>
+<button id="btn31">Sort Names</button>
+
+<!-- Task 32 -->
+<input id="task32" placeholder="1 to 10">
+
+<!-- Task 33 -->
+<button id="btn33">Toggle Page Direction</button>
+
+<!-- Task 34 -->
+<p id="task34"></p>
+
+<!-- Task 35 -->
+<form id="task35">
+  <input>
+  <input>
+  <button>Check</button>
+</form>
+
+<!-- Task 36 -->
+<div id="task36"><p>A</p><p>B</p></div>
+<button id="btn36">Remove Children</button>
+
+<!-- Task 37 -->
+<input class="wc"><input class="wc">
+<button id="btn37">Word Count</button>
+
+<!-- Task 38 -->
+<form id="task38">
+  <input>
+  <button type="button" id="btn38">Lock / Unlock</button>
+</form>
+
+<!-- Task 39 -->
+<p>Refresh Warning Enabled</p>
+
+<!-- Task 40 -->
+<header>Header</header>
+<nav>Nav</nav>
+<main>Main</main>
+<footer>Footer</footer>
+
+<!-- Task 41 -->
+<div class="toggle">Box 1</div>
+<div class="toggle">Box 2</div>
+<button id="btn41">Toggle Boxes</button>
+
+<!-- Task 42 -->
+<input id="task42" placeholder="title case">
+
+<!-- Task 43 -->
+<button id="btn43">Time BG</button>
+
+<!-- Task 44 -->
+<p id="task44"></p>
+
+<!-- Task 45 -->
+<input required>
+<button id="btn45">Highlight Required</button>
+
+<!-- Task 46 -->
+<input type="checkbox" class="cb">
+<input type="checkbox" class="cb">
+<button id="btn46">Count Checked</button>
+
+<!-- Task 47 -->
+<button id="btn47">Disable Scroll</button>
+
+<!-- Task 48 -->
+<div style="float:left;width:50%">Left</div>
+<div style="float:left;width:50%">Right</div>
+
+<!-- Task 49 -->
+<button id="btn49">Copy Message</button>
+
+<!-- Task 50 -->
+<button id="btn50">Change Meta</button>
+
+<script>
+/* Task 1 */
+let h = new Date().getHours();
+task1.innerText = h<12?"Good Morning":h<18?"Good Afternoon":"Good Evening";
+
+/* Task 2 */
+task2.onclick=()=>document.querySelectorAll("h3").forEach(h=>h.style.color="red");
+
+/* Task 3 */
+task3.onkeydown=e=>e.key==="Enter"&&alert("Enter Pressed");
+
+/* Task 4 */
+task4.innerText="Browser: "+navigator.appName;
+
+/* Task 5 */
+btn5.onclick=()=>task5.style.letterSpacing="5px";
+
+/* Task 6 */
+btn6.onclick=()=>task6.style.background="yellow";
+
+/* Task 7 */
+task7.innerText="Links: "+document.links.length;
+
+/* Task 8 */
+task8.oninput=()=>out8.innerText=task8.value.split("").reverse().join("");
+
+/* Task 9 */
+btn9.onclick=()=>task9.children[0].style.display="none";
+
+/* Task 10 */
+task10.innerText=screen.width+" x "+screen.height;
+
+/* Task 11 */
+btn11.onclick=()=>task11.dir=task11.dir==="rtl"?"ltr":"rtl";
+
+/* Task 12 */
+task12.onblur=()=>alert("Input Lost Focus");
+
+/* Task 13 */
+btn13.onclick=()=>document.querySelectorAll("p").forEach((p,i)=>i%2&& (p.style.color="blue"));
+
+/* Task 14 */
+task14.innerText="Images: "+document.images.length;
+
+/* Task 15 */
+btn15.onclick=()=>task15.innerText=
+task15.innerText===task15.innerText.toUpperCase()
+?task15.innerText.toLowerCase():task15.innerText.toUpperCase();
+
+/* Task 16 */
+task16.onsubmit=e=>{e.preventDefault();alert("Thank You");};
+
+/* Task 17 */
+btn17.onclick=()=>task17.style.borderWidth="5px";
+
+/* Task 18 */
+task18.innerText=location.href;
+
+/* Task 19 */
+btn19.onclick=()=>task19.value="";
+
+/* Task 20 */
+btn20.onclick=()=>task20.style.wordSpacing="10px";
+
+/* Task 21 */
+btn21.onclick=()=>document.body.style.background=
+"#"+Math.random().toString(16).slice(2,8);
+
+/* Task 22 */
+task22.oninput=()=>out22.innerText=task22.value.replace(/ /g,"").length;
+
+/* Task 23 */
+btn23.onclick=()=>document.querySelectorAll("input").forEach(i=>i.style.display="none");
+
+/* Task 24 */
+document.onclick=()=>task24.innerText="Page Clicked";
+
+/* Task 25 */
+btn25.onclick=()=>task25.style.height="100px";
+
+/* Task 26 */
+task26.oninput=()=>task26.value=task26.value.replace(/[^0-9.]/g,"");
+
+/* Task 27 */
+btn27.onclick=()=>navigator.clipboard.writeText(task27.value);
+
+/* Task 28 */
+task28.innerText="Forms: "+document.forms.length;
+
+/* Task 29 */
+btn29.onclick=()=>document.querySelectorAll("div").forEach(d=>d.style.border="1px solid red");
+
+/* Task 30 */
+localStorage.time=new Date();
+task30.innerText=localStorage.time;
+
+/* Task 31 */
+btn31.onclick=()=>[...task31.children].sort((a,b)=>a.innerText.localeCompare(b.innerText))
+.forEach(li=>task31.append(li));
+
+/* Task 32 */
+task32.onblur=()=>alert(task32.value>=1&&task32.value<=10?"Valid":"Invalid");
+
+/* Task 33 */
+btn33.onclick=()=>document.body.dir=document.body.dir==="rtl"?"ltr":"rtl";
+
+/* Task 34 */
+window.onblur=()=>task34.innerText="Tab Switched";
+
+/* Task 35 */
+task35.onsubmit=e=>{
+e.preventDefault();
+task35.querySelectorAll("input").forEach(i=>!i.value&&(i.style.border="2px solid red"));
+};
+
+/* Task 36 */
+btn36.onclick=()=>task36.innerHTML="";
+
+/* Task 37 */
+btn37.onclick=()=>alert([...document.querySelectorAll(".wc")]
+.reduce((a,b)=>a+b.value.split(" ").length,0));
+
+/* Task 38 */
+btn38.onclick=()=>[...task38.elements].forEach(e=>e.disabled=!e.disabled);
+
+/* Task 39 */
+window.onbeforeunload=()=> "Refresh Warning";
+
+/* Task 41 */
+btn41.onclick=()=>document.querySelectorAll(".toggle")
+.forEach(d=>d.style.display=d.style.display==="none"?"block":"none");
+
+/* Task 42 */
+task42.oninput=()=>task42.value=task42.value.replace(/\b\w/g,c=>c.toUpperCase());
+
+/* Task 43 */
+btn43.onclick=()=>document.body.style.background=h<12?"yellow":h<18?"orange":"gray";
+
+/* Task 44 */
+window.addEventListener("online",()=>task44.innerText="Back Online");
+
+/* Task 45 */
+btn45.onclick=()=>document.querySelectorAll("[required]")
+.forEach(i=>i.style.border="2px solid red");
+
+/* Task 46 */
+btn46.onclick=()=>alert(document.querySelectorAll(".cb:checked").length);
+
+/* Task 47 */
+btn47.onclick=()=>document.body.style.overflow="hidden";
+
+/* Task 49 */
+btn49.onclick=()=>alert("Copied Successfully");
+
+/* Task 50 */
+btn50.onclick=()=>document.querySelector("meta[name=description]")
+.setAttribute("content","Updated");
+</script>
+
+</body>
+</html>

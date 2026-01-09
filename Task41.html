@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>50 JS Animation & Responsive Tasks</title>
+
+<style>
+body{font-family:Arial;padding:20px}
+button{margin:5px}
+.box{width:100px;height:100px;background:#ff6a00;margin:10px}
+.card{transition:.6s}
+.hidden{display:none}
+
+/* KEYFRAMES */
+@keyframes moveLR{to{transform:translateX(300px)}}
+@keyframes bounce{50%{transform:translateY(-80px)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1}}
+@keyframes shake{25%{transform:translateX(-5px)}50%{transform:translateX(5px)}}
+@keyframes pulse{50%{transform:scale(1.1)}}
+</style>
+</head>
+
+<body>
+
+<h2>50 JavaScript Animation Tasks</h2>
+
+<!-- Tasks 1–30 (same structure as yours) -->
+<button onclick="task1()">1 Move</button><div id="t1" class="box"></div>
+<button onclick="task2()">2 Loading</button><p id="t2"></p>
+<button onclick="task3()">3 Fade</button><div id="t3" class="box"></div>
+<button onclick="task4()">4 Button Pulse</button>
+<button onclick="task5()">5 Flip</button><div id="t5" class="box card"></div>
+<button onclick="task6()">6 Progress</button><div id="t6" style="height:20px;background:green;width:0"></div>
+<button onclick="task7()">7 Bounce</button><div id="t7" class="box" style="border-radius:50%"></div>
+<button onclick="task8()">8 Loader</button><div id="t8" class="box"></div>
+<button onclick="task9()">9 Color</button><p id="t9">TEXT</p>
+<button onclick="task10()">10 Pulse</button><div id="t10" class="box"></div>
+<button onclick="task11()">11 Pause</button><div id="t11" class="box"></div>
+<button onclick="task12()">12 Speed</button><div id="t12" class="box"></div>
+<button onclick="task13()">13 Once</button><div id="t13" class="box"></div>
+<button onclick="task14()">14 Alternate</button><div id="t14" class="box"></div>
+<button onclick="task15()">15 Delay</button><div id="t15" class="box"></div>
+<button onclick="task16()">16 Toggle</button><div id="t16" class="box"></div>
+<button onclick="task17()">17 Scale</button><div id="t17" class="box"></div>
+<button onclick="task18()">18 Typing</button><p id="t18"></p>
+<button onclick="task19()">19 Gradient</button><div id="t19" class="box"></div>
+<button onclick="task20()">20 Shake</button><div id="t20" class="box"></div>
+<button onclick="task21()">21 Stop/Start</button><div id="t21" class="box"></div>
+<button onclick="task22()">22 Fill</button><div id="t22" style="height:20px;background:red;width:0"></div>
+<button onclick="task23()">23 Stagger</button>
+<div id="t23"><div class="box"></div><div class="box"></div><div class="box"></div></div>
+<button onclick="task24()">24 Fill Mode</button><div id="t24" class="box"></div>
+<button onclick="task25()">25 Opacity</button><div id="t25" class="box"></div>
+<button onclick="task26()">26 Screen Check</button>
+<button onclick="task27()">27 Duration</button>
+<button onclick="task28()">28 Disable Anim</button>
+<button onclick="task29()">29 Nav</button><div id="nav" class="hidden">MENU</div>
+<button onclick="task30()">30 Device Speed</button>
+
+<hr>
+
+<h3>Tasks 31–50 (Functions)</h3>
+
+<button onclick="task31()">31 Card Hover</button>
+<button onclick="task32()">32 Grid/Flex</button>
+<button onclick="task33()">33 Mobile Sidebar</button>
+<button onclick="task34()">34 Layout Reflow</button>
+<button onclick="task35()">35 Gallery Zoom</button>
+<button onclick="task36()">36 Direction</button>
+<button onclick="task37()">37 Text Device</button>
+<button onclick="task38()">38 Banner</button>
+<button onclick="task39()">39 Reduce Motion</button>
+<button onclick="task40()">40 Button Hover</button>
+<button onclick="task41()">41 Height</button>
+<button onclick="task42()">42 Modal</button>
+<button onclick="task43()">43 Timing</button>
+<button onclick="task44()">44 Footer</button>
+<button onclick="task45()">45 Menu</button>
+<button onclick="task46()">46 Scroll</button>
+<button onclick="task47()">47 Combo</button>
+<button onclick="task48()">48 Cards</button>
+<button onclick="task49()">49 Desktop</button>
+<button onclick="task50()">50 Adaptive</button>
+
+<script>
+let loadingInterval;
+let typingInterval;
+let run=true;
+
+/* TASK 1–30 */
+function task1(){t1.style.animation="moveLR 2s infinite";}
+function task2(){
+ clearInterval(loadingInterval);let d=0;
+ loadingInterval=setInterval(()=>t2.innerText="Loading"+".".repeat(d++%4),500);
+}
+function task3(){t3.style.animation="fadeUp 1s forwards";}
+function task4(){event.target.style.animation="pulse .5s";}
+function task5(){t5.style.transform="rotateY(180deg)";}
+function task6(){let w=0,i=setInterval(()=>{t6.style.width=w+++"%";if(w>100)clearInterval(i)},20);}
+function task7(){t7.style.animation="bounce 1s infinite";}
+function task8(){t8.style.animation="spin 1s linear infinite";}
+function task9(){let c=["red","green","blue"],i=0;setInterval(()=>t9.style.color=c[i++%3],500);}
+function task10(){t10.style.animation="pulse 1s infinite";}
+function task11(){t11.style.animation="moveLR 2s infinite";t11.onmouseenter=()=>t11.style.animationPlayState="paused";t11.onmouseleave=()=>t11.style.animationPlayState="running";}
+function task12(){t12.style.animation="moveLR .5s infinite";}
+function task13(){t13.style.animation="fadeUp 1s forwards";}
+function task14(){t14.style.animation="moveLR 1s infinite alternate";}
+function task15(){t15.style.animation="fadeUp 1s 2s forwards";}
+function task16(){t16.style.animation=t16.style.animation?"":"pulse 1s infinite";}
+function task17(){t17.style.transform="scale(1.2) rotate(10deg)";}
+function task18(){
+ clearInterval(typingInterval);let txt="Typing Effect",i=0;
+ typingInterval=setInterval(()=>{t18.innerText=txt.slice(0,i++);if(i>txt.length)clearInterval(typingInterval)},150);
+}
+function task19(){t19.style.background="linear-gradient(45deg,red,blue)";}
+function task20(){t20.style.animation="shake .4s";}
+function task21(){t21.style.animationPlayState=run?"paused":"running";run=!run;}
+function task22(){let w=0,i=setInterval(()=>{t22.style.width=w+++"%";if(w>100)clearInterval(i)},20);}
+function task23(){[...t23.children].forEach((el,i)=>setTimeout(()=>el.style.animation="fadeUp 1s forwards",i*500));}
+function task24(){t24.style.animation="fadeUp 1s forwards";}
+function task25(){t25.style.animation="fadeUp 1s forwards";}
+function task26(){alert(innerWidth<600?"Mobile":"Desktop");}
+function task27(){t1.style.animationDuration=innerWidth<600?"4s":"1s";}
+function task28(){document.querySelectorAll(".box").forEach(b=>b.style.animation="none");}
+function task29(){nav.classList.toggle("hidden");}
+function task30(){t1.style.animationDuration=innerWidth<600?"3s":"1s";}
+
+/* TASK 31–50 */
+function task31(){document.querySelectorAll(".box").forEach(c=>{c.onmouseenter=()=>c.style.transform="scale(1.1)";c.onmouseleave=()=>c.style.transform="scale(1)";});}
+function task32(){document.body.style.display=innerWidth<700?"flex":"grid";}
+function task33(){if(innerWidth<600){let s=document.createElement("div");s.style.cssText="position:fixed;left:0;top:0;width:200px;height:100%;background:#333;color:#fff";s.innerText="SIDEBAR";document.body.appendChild(s);}else alert("Mobile only");}
+function task34(){document.body.style.transition="1s";document.body.style.padding=innerWidth<600?"10px":"50px";}
+function task35(){alert("Add images to see zoom");}
+function task36(){document.querySelectorAll(".box").forEach(b=>b.style.animationDirection=innerWidth<600?"reverse":"normal");}
+function task37(){t9.innerText=innerWidth<600?"Mobile Text":"Desktop Text";}
+function task38(){t1.style.animation=innerWidth<600?"fadeUp 2s":"moveLR 1s infinite";}
+function task39(){if(innerWidth<600)document.querySelectorAll(".box").forEach(b=>b.style.animationDuration="4s");}
+function task40(){document.querySelectorAll("button").forEach(b=>{b.onmouseenter=()=>b.style.transform=innerWidth<600?"scale(1.05)":"rotate(5deg)";b.onmouseleave=()=>b.style.transform="";});}
+function task41(){t1.style.transition="1s";t1.style.height=innerWidth<600?"60px":"150px";}
+function task42(){let m=document.createElement("div");m.style.cssText="position:fixed;inset:0;background:#0008;display:flex;justify-content:center;align-items:center";m.innerHTML="<div style='background:#fff;padding:20px'>MODAL</div>";document.body.appendChild(m);m.onclick=()=>m.remove();}
+function task43(){document.querySelectorAll(".box").forEach(b=>b.style.animationTimingFunction=innerWidth<600?"linear":"ease-in-out");}
+function task44(){alert("Add footer links");}
+function task45(){nav.style.animation=innerWidth<600?"fadeUp 1s":"moveLR 1s";}
+function task46(){window.onscroll=()=>{if(scrollY>200)t3.style.animation="fadeUp 1s forwards";};}
+function task47(){t5.style.transition=".5s";t5.style.animation="pulse 1s infinite";}
+function task48(){document.querySelectorAll(".box").forEach(c=>c.style.margin=innerWidth<600?"5px":"20px");}
+function task49(){t7.style.animation=innerWidth>900?"bounce 1s infinite":"none";}
+function task50(){document.body.style.background=innerWidth<600?"#fdd":innerWidth<900?"#dfd":"#ddf";}
+</script>
+
+</body>
+</html>

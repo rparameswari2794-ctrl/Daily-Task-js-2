@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>JavaScript Tasks Demo</title>
+  <style>
+    body { font-family: Arial, sans-serif; padding: 20px; }
+    .box { padding: 10px; border: 1px solid #ccc; margin: 10px 0; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .flex { display: flex; gap: 10px; background: #f5f5f5; padding: 10px; }
+    ul.color-list li { color: teal; }
+    img { width: 120px; }
+  </style>
+</head>
+<body>
+
+<h3>Task 1: Change Heading Text</h3>
+<h2 id="heading">Hello World</h2>
+<button onclick="heading.innerText='Text Changed'">1. Change Heading</button>
+
+<br><br>
+<h3>Task 2: Display Message on Focus</h3>
+<input onfocus="focusMsg.innerText='Input Focused'">
+<p id="focusMsg"></p>
+
+<h3>Task 3: Change Paragraph Background</h3>
+<p id="paraBg">Paragraph Background</p>
+<button onclick="paraBg.style.background='yellow'">3. Change BG</button>
+
+<h3>Task 4: Display Current Month</h3>
+<p id="month"></p>
+
+<h3>Task 5: Increase / Decrease Text Size</h3>
+<p id="sizeText">Resize Me</p>
+<button onclick="sizeText.style.fontSize='20px'">+</button>
+<button onclick="sizeText.style.fontSize='12px'">-</button>
+
+<h3>Task 6: Hide Paragraph on Double Click</h3>
+<p ondblclick="this.style.display='none'">Double click to hide</p>
+
+<h3>Task 7: Disable Input Field</h3>
+<input id="disableInput">
+<button onclick="disableInput.disabled=true">7. Disable</button>
+
+<h3>Task 8: Count Total Buttons</h3>
+<p id="btnCount"></p>
+
+<h3>Task 9: Change Font Style to Italic</h3>
+<p id="italicText">Font Style</p>
+<button onclick="italicText.style.fontStyle='italic'">9. Italic</button>
+
+<h3>Task 10: Clear Form on Submit</h3>
+<form onsubmit="clearForm(event)">
+  <input id="f1"><input id="f2">
+  <button type="submit">10. Submit</button>
+</form>
+
+<h3>Task 11: Change Div Color on Mouse Over</h3>
+<div class="box" onmouseover="this.style.background='lightblue'">11. Hover Me</div>
+
+<h3>Task 12: Display Range Slider Value</h3>
+<input type="range" oninput="rangeVal.innerText=this.value">
+<span id="rangeVal"></span>
+
+<h3>Task 13: Change Font Weight</h3>
+<p id="weightText">Font Weight</p>
+<button onclick="weightText.style.fontWeight='bold'">13. Bold</button>
+
+<h3>Task 14: Show Message Below Button</h3>
+<button onclick="msgBelow.innerText='Hello!'">Show</button>
+<p id="msgBelow"></p>
+
+<h3>Task 15: Convert Input to Uppercase on Blur</h3>
+<input onblur="this.value=this.value.toUpperCase()">
+
+<h3>Task 16: Checkbox Unchecked Message</h3>
+<input type="checkbox" onchange="if(!this.checked) alert('Unchecked')">
+
+<h3>Task 17: Hide Specific Div</h3>
+<div id="hideDiv" class="box">Hide Me</div>
+<button onclick="hideDiv.style.display='none'">17. Hide Div</button>
+
+<h3>Task 18: Display Current Time</h3>
+<p id="time"></p>
+
+<h3>Task 19: Line Through Text</h3>
+<p id="lineText">Strike Me</p>
+<button onclick="lineText.style.textDecoration='line-through'">19. Line Through</button>
+
+<h3>Task 20: Toggle Image Visibility</h3>
+<img id="img" src="kids dress.webp">
+<button onclick="img.style.display = img.style.display==='none'?'block':'none'">20. Toggle Image</button>
+
+<h3>Task 21: Change List Text Color using CSS</h3>
+<ul class="color-list"><li>One</li><li>Two</li></ul>
+
+<h3>Task 22: Display Text Length from Textarea</h3>
+<textarea id="task22" oninput="document.getElementById('len22').innerText = this.value.length"></textarea>
+<p id="len22">0</p>
+
+<h3>Task 23: Change Page Background Color</h3>
+<button onclick="document.body.style.background='#f0f8ff'">23. Light BG</button>
+
+<h3>Task 24: Show Warning if Input Empty</h3>
+<input id="warn"><button onclick="if(!warn.value) alert('Empty')">24. Check</button>
+
+<h3>Task 25: Mouse Button Release Message</h3>
+<p onmouseup="alert('Mouse Released')">25. Mouse Up</p>
+
+<h3>Task 26: Allow Only Uppercase Letters</h3>
+<input oninput="this.value=this.value.replace(/[^A-Z]/g,'')">
+
+<h3>Task 27: Enable Disabled Inputs</h3>
+<input disabled class="d"><button onclick="document.querySelectorAll('.d').forEach(i=>i.disabled=false)">27. Enable</button>
+
+<h3>Task 28: Change Style of All Paragraphs</h3>
+<button onclick="document.querySelectorAll('p').forEach(p=>p.style.color='purple')">28. Style All P</button>
+
+<h3>Task 29: Disable Dropdown</h3>
+<select id="dd"><option>A</option></select>
+<button onclick="dd.disabled=true">29. Disable Dropdown</button>
+
+<h3>Task 30: Show Error for Negative Number</h3>
+<input type="number" onchange="if(this.value<0) alert('Negative')">
+
+<h3>Task 31: Store Theme Color in localStorage</h3>
+<button onclick="localStorage.setItem('theme','lightgreen')">31. Save Theme</button>
+<button onclick="document.body.style.background=localStorage.getItem('theme')">Load Theme</button>
+
+<h3>Task 32: Change Multiple CSS Properties</h3>
+<div id="multi" class="box">Multi Style</div>
+<button onclick="Object.assign(multi.style,{color:'white',background:'black',padding:'20px'})">32. Multi CSS</button>
+
+<h3>Task 33: Detect Scroll to Bottom</h3>
+<div style="height:600px"></div>
+<p id="scrollMsg"></p>
+
+<h3>Task 34: Show Submitted Form Values</h3>
+<form onsubmit="showValues(event)">
+  <input id="s1"><input id="s2"><button>34. Submit</button>
+</form>
+<div id="result"></div>
+
+<h3>Task 35: Toggle Button Text</h3>
+<button id="toggleText" onclick="this.innerText=this.innerText==='ON'?'OFF':'ON'">ON</button>
+
+<h3>Task 36: Show Remaining Characters</h3>
+<textarea maxlength="50" oninput="remain.innerText=50-this.value.length"></textarea>
+<p id="remain"></p>
+
+<h3>Task 37: Add List Item Dynamically</h3>
+<ul id="dynList"><li>Item</li></ul>
+<button onclick="dynList.innerHTML+='<li>New</li>'">37. Add Item</button>
+
+<h3>Task 39: Remove Last List Item</h3>
+<ul id="remList"><li>A</li><li>B</li></ul>
+<button onclick="remList.lastElementChild.remove()">39. Remove Last</button>
+
+<h3>Task 40: CSS Grid Layout</h3>
+<div class="grid"><div>A</div><div>B</div><div>C</div></div>
+
+<h3>Task 41: Change Border Style</h3>
+<div id="borderBox" class="box">Border</div>
+<button onclick="borderBox.style.border='3px dashed red'">41. Border</button>
+
+<h3>Task 42: Detect Paste Event</h3>
+<input onpaste="alert('Pasted')">
+
+<h3>Task 43: Reset Form</h3>
+<form>
+  <input><button type="reset">43. Reset</button>
+</form>
+
+<h3>Task 44: Convert Text to Sentence Case</h3>
+<input onblur="this.value=this.value.charAt(0).toUpperCase()+this.value.slice(1).toLowerCase()">
+
+<h3>Task 45: Disable Button After Click</h3>
+<button onclick="this.disabled=true">45. Click Once</button>
+
+<h3>Task 46: Count Characters in Multiple Inputs</h3>
+<input class="c" oninput="countChars()"><input class="c" oninput="countChars()">
+<p id="total"></p>
+
+<h3>Task 47: Hide All Images</h3>
+<button onclick="document.querySelectorAll('img').forEach(i=>i.style.display='none')">47. Hide Images</button>
+
+<h3>Task 49: Flexbox Content Section</h3>
+<div class="flex"><div>Flex 1</div><div>Flex 2</div></div>
+
+<script>
+  // Task 4: Display Current Month
+  month.innerText = 'Month: ' + new Date().toLocaleString('default',{month:'long'});
+
+  // Task 18: Display Current Time in HH:MM
+  setInterval(()=>{
+    const d=new Date();
+    time.innerText=d.getHours().toString().padStart(2,'0')+':'+d.getMinutes().toString().padStart(2,'0');
+  },1000);
+
+  // Task 8: Display Total Number of Buttons
+  btnCount.innerText='Buttons: '+document.querySelectorAll('button').length;
+
+  // Task 33: Detect Scroll to Bottom
+  window.onscroll=()=>{
+    if(window.innerHeight+window.scrollY>=document.body.offsetHeight)
+      scrollMsg.innerText='Reached Bottom';
+  }
+
+  // Task 10: Clear Form Fields on Submit
+  function clearForm(e){
+    e.preventDefault();
+    f1.value='';
+    f2.value='';
+  }
+
+  // Task 34: Show Submitted Form Values in Div
+  function showValues(e){
+    e.preventDefault();
+    result.innerText=s1.value+' '+s2.value;
+  }
+
+  // Task 46: Count Total Characters in Multiple Inputs
+  function countChars(){
+    let sum=0;
+    document.querySelectorAll('.c').forEach(i=>sum+=i.value.length);
+    total.innerText='Total: '+sum;
+  }
+
+  // Task 38: Display Message When Page Goes Offline
+  window.addEventListener('offline',()=>alert('Offline'));
+
+ // Task 48: Display Message When Window Gains Focus (run once)
+let focusShown = false;
+window.addEventListener('focus',()=>{
+if(!focusShown){
+alert('Window Focused');
+focusShown = true;
+}
+});
+
+  // Task 50: Dynamically Change Meta Title
+  document.title='JS Tasks Completed';
+</script>
+
+</body>
+</html>

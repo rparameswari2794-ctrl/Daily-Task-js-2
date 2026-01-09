@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>50 JavaScript Tasks</title>
+
+<style>
+body{font-family:Arial;padding:20px}
+section{border:1px solid #ccc;padding:10px;margin-bottom:10px}
+footer{background:#eee;padding:10px}
+header{background:#ddd;padding:10px}
+.hidden{display:none}
+.sidebar{width:200px;position:fixed;right:0;top:0;height:100%;background:#f2f2f2}
+.container{display:flex}
+</style>
+</head>
+
+<body>
+
+<header>Header</header>
+
+<!-- Task 1 -->
+<section><h3>Task 1</h3><p id="quote"></p></section>
+
+<!-- Task 2 -->
+<section><h3>Task 2</h3><p onclick="this.style.color='red'">Click me</p></section>
+
+<!-- Task 3 -->
+<section><h3>Task 3</h3><input id="clickInput" placeholder="Click me"></section>
+
+<!-- Task 4 -->
+<section><h3>Task 4</h3><p id="hour"></p></section>
+
+<!-- Task 5 -->
+<section><h3>Task 5</h3><p id="underline">Toggle underline</p></section>
+
+<!-- Task 6 -->
+<section><h3>Task 6</h3><button id="lastSectionBtn">Change last section color</button></section>
+
+<!-- Task 7 -->
+<section><h3>Task 7</h3><p id="pCount"></p></section>
+
+<!-- Task 8 -->
+<section><h3>Task 8</h3><input id="lenInput"><p id="len"></p></section>
+
+<!-- Task 9 -->
+<section><h3>Task 9</h3>
+<ul id="list1"><li>A</li><li>B</li><li>C</li></ul>
+<button id="hideLastLi">Hide last item</button>
+</section>
+
+<!-- Task 10 -->
+<section><h3>Task 10</h3><p id="width"></p></section>
+
+<!-- Task 11 -->
+<section><h3>Task 11</h3><p id="lineHeight">Line height text</p></section>
+
+<!-- Task 12 -->
+<section><h3>Task 12</h3><input id="numKey"></section>
+
+<!-- Task 13 -->
+<section><h3>Task 13</h3><a href="#">Link</a> <button id="linkFont">Change font</button></section>
+
+<!-- Task 14 -->
+<section><h3>Task 14</h3>
+<input type="radio"><input type="radio"><p id="radioCount"></p>
+</section>
+
+<!-- Task 15 -->
+<section><h3>Task 15</h3><button id="toggleFooter">Toggle footer</button></section>
+
+<!-- Task 16 -->
+<section><h3>Task 16</h3>
+<form onsubmit="return false"><input><button>Submit</button></form>
+</section>
+
+<!-- Task 17 -->
+<section><h3>Task 17</h3><div id="box" style="border:2px solid black;width:100px">Box</div></section>
+
+<!-- Task 18 -->
+<section><h3>Task 18</h3><p id="protocol"></p></section>
+
+<!-- Task 19 -->
+<section><h3>Task 19</h3>
+<textarea></textarea><textarea></textarea>
+<button id="clearText">Clear</button>
+</section>
+
+<!-- Task 20 -->
+<section><h3>Task 20</h3><p id="transform">hello world</p></section>
+
+<!-- Task 21 -->
+<section><h3>Task 21</h3><button id="headerBg">Change header</button></section>
+
+<!-- Task 22 -->
+<section><h3>Task 22</h3><p id="liCount"></p></section>
+
+<!-- Task 23 -->
+<section><h3>Task 23</h3><input id="caps"></section>
+
+<!-- Task 24 -->
+<section><h3>Task 24</h3><button id="hideButtons">Hide buttons</button></section>
+
+<!-- Task 25 -->
+<section><h3>Task 25</h3><p>Double click anywhere</p></section>
+
+<!-- Task 26 -->
+<section><h3>Task 26</h3><input id="lowercase"></section>
+
+<!-- Task 27 -->
+<section><h3>Task 27</h3><input id="store"><button id="saveLS">Save</button></section>
+
+<!-- Task 28 -->
+<section><h3>Task 28</h3><p id="visibleCount"></p></section>
+
+<!-- Task 29 -->
+<section><h3>Task 29</h3><button id="outline">Toggle outline</button></section>
+
+<!-- Task 30 -->
+<section><h3>Task 30</h3><p id="visits"></p></section>
+
+<!-- Task 31 -->
+<section><h3>Task 31</h3><p id="unique"></p></section>
+
+<!-- Task 32 -->
+<section><h3>Task 32</h3><input id="year"><button id="leap">Check</button></section>
+
+<!-- Task 33 -->
+<section><h3>Task 33</h3><button id="switchCSS">Switch CSS</button></section>
+
+<!-- Task 34 -->
+<section><h3>Task 34</h3><p>Change tab</p></section>
+
+<!-- Task 35 -->
+<section><h3>Task 35</h3><input id="req"><button id="submit" disabled>Submit</button></section>
+
+<!-- Task 36 -->
+<section><h3>Task 36</h3><button id="replaceText">Replace paragraphs</button></section>
+
+<!-- Task 37 -->
+<section><h3>Task 37</h3><p id="charCount"></p></section>
+
+<!-- Task 38 -->
+<section><h3>Task 38</h3><button id="freeze">Freeze scroll</button></section>
+
+<!-- Task 39 -->
+<section><h3>Task 39</h3><p>Close tab warning</p></section>
+
+<!-- Task 40 -->
+<section><h3>Task 40</h3>
+<div class="container"><div>A</div><div>B</div><div>C</div></div>
+</section>
+
+<!-- Task 41 -->
+<section><h3>Task 41</h3><button id="readonly">Toggle readonly</button></section>
+
+<!-- Task 42 -->
+<section><h3>Task 42</h3><input id="camel"></section>
+
+<!-- Task 43 -->
+<section><h3>Task 43</h3><p class="hover">Hover me</p></section>
+
+<!-- Task 44 -->
+<section><h3>Task 44</h3><p>Internet status</p></section>
+
+<!-- Task 45 -->
+<section><h3>Task 45</h3><input id="select"><button id="selectBtn">Select</button></section>
+
+<!-- Task 46 -->
+<section><h3>Task 46</h3><p id="disabledCount"></p></section>
+
+<!-- Task 47 -->
+<section><h3>Task 47</h3><table border="1"><tr><td>Table</td></tr></table>
+<button id="toggleTable">Toggle table</button>
+</section>
+
+<!-- Task 48 -->
+<section><h3>Task 48</h3><div class="sidebar">Sidebar</div></section>
+
+<!-- Task 49 -->
+<section><h3>Task 49</h3><button onclick="confirm('Delete?')">Delete</button></section>
+
+<!-- Task 50 -->
+<section><h3>Task 50</h3><button id="lang">Change language</button></section>
+
+<footer id="footer">Footer</footer>
+
+<!-- ================= SCRIPT ================= -->
+<script>
+// Task 1
+const quotes=["Learn JS","Practice daily","Never quit"];
+quote.innerText=quotes[Math.floor(Math.random()*quotes.length)];
+
+// Task 3
+let clicks=0;
+clickInput.onclick=()=>clickInput.value=++clicks;
+
+// Task 4
+hour.innerText=new Date().getHours();
+
+// Task 5
+underline.onclick=()=>underline.style.textDecoration=
+underline.style.textDecoration==="underline"?"none":"underline";
+
+// Task 6
+lastSectionBtn.onclick=()=>document.querySelector("section:last-of-type").style.background="yellow";
+
+// Task 7
+pCount.innerText=document.querySelectorAll("p").length;
+
+// Task 8
+lenInput.oninput=()=>len.innerText=lenInput.value.length;
+
+// Task 9
+hideLastLi.onclick=()=>list1.lastElementChild.style.display="none";
+
+// Task 10
+width.innerText=window.innerWidth;
+window.onresize=()=>width.innerText=window.innerWidth;
+
+// Task 11
+lineHeight.style.lineHeight="2";
+
+// Task 12
+numKey.onkeydown=e=>!isNaN(e.key)&&alert("Number key");
+
+// Task 13
+linkFont.onclick=()=>document.querySelector("a").style.fontStyle="italic";
+
+// Task 14
+radioCount.innerText=document.querySelectorAll("input[type=radio]").length;
+
+// Task 15
+toggleFooter.onclick=()=>footer.classList.toggle("hidden");
+
+// Task 17
+box.onclick=()=>box.style.borderColor="#"+Math.random().toString(16).slice(2,8);
+
+// Task 18
+protocol.innerText=location.protocol;
+
+// Task 19
+clearText.onclick=()=>document.querySelectorAll("textarea").forEach(t=>t.value="");
+
+// Task 20
+transform.style.textTransform="uppercase";
+
+// Task 21
+headerBg.onclick=()=>document.querySelector("header").style.background="pink";
+
+// Task 22
+liCount.innerText=document.querySelectorAll("li").length;
+
+// Task 23
+caps.onkeyup=e=>e.getModifierState("CapsLock")&&alert("Caps Lock ON");
+
+// Task 24
+hideButtons.onclick=()=>document.querySelectorAll("button").forEach(b=>b.style.display="none");
+
+// Task 25
+document.ondblclick=()=>alert("Double Clicked");
+
+// Task 26
+lowercase.oninput=()=>lowercase.value=lowercase.value.replace(/[^a-z]/g,"");
+
+// Task 27
+saveLS.onclick=()=>localStorage.setItem("text",store.value);
+
+// Task 28
+visibleCount.innerText=[...document.body.children].filter(e=>e.offsetParent).length;
+
+// Task 29
+outline.onclick=()=>document.querySelectorAll("input").forEach(i=>i.style.outline="2px solid red");
+
+// Task 30
+let v=localStorage.getItem("visits")||0;
+visits.innerText=++v;
+localStorage.setItem("visits",v);
+
+// Task 31
+unique.innerText=[...new Set([1,2,2,3])];
+
+// Task 32
+leap.onclick=()=>alert(year.value%4==0);
+
+// Task 34
+document.addEventListener("visibilitychange",()=>alert("Visibility changed"));
+
+// Task 35
+req.oninput=()=>submit.disabled=!req.value;
+
+// Task 36
+replaceText.onclick=()=>document.querySelectorAll("p").forEach(p=>p.innerText="Replaced");
+
+// Task 37
+charCount.innerText=[...document.querySelectorAll("textarea")]
+.reduce((a,t)=>a+t.value.length,0);
+
+// Task 38
+freeze.onclick=()=>document.body.style.overflow="hidden";
+
+// Task 39
+window.onbeforeunload=()=> "Leave?";
+
+// Task 41
+readonly.onclick=()=>document.querySelectorAll("input").forEach(i=>i.readOnly=!i.readOnly);
+
+// Task 42
+camel.oninput=()=>camel.value=camel.value.replace(/ (\w)/g,m=>m[1].toUpperCase());
+
+// Task 43
+document.querySelector(".hover").onmouseover=e=>e.target.style.background="yellow";
+
+// Task 44
+window.onoffline=()=>alert("No internet");
+
+// Task 45
+selectBtn.onclick=()=>select.select();
+
+// Task 46
+disabledCount.innerText=document.querySelectorAll(":disabled").length;
+
+// Task 47
+toggleTable.onclick=()=>document.querySelector("table").hidden^=1;
+
+// Task 50
+lang.onclick=()=>document.documentElement.lang="ta";
+</script>
+
+</body>
+</html>
